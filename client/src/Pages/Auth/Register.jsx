@@ -59,7 +59,7 @@ const Signup = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (validateForm()) { return; }
+    if (!validateForm()) { return; }
 
     dispatch(register(userData, navigate))
       .then(() => {
@@ -102,7 +102,7 @@ const Signup = () => {
       toast.error('Phone Number is required')
       return false;
     }
-    if (phone.length < 0) {
+    if (phone.length < 10) {
       toast.error('Please provide a valid phone number')
       return false;
     }

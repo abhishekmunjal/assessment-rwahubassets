@@ -38,26 +38,60 @@ const CreateUser = ({ open, setOpen, scroll }) => {
 
   //////////////////////////////////////// STATES /////////////////////////////////////
   const [employeeData, setEmployeeData] = useState(initialEmployeeState);
+  const [fieldErrors, setFieldErrors] = useState({
+    firstName: "",
+    lastName: "",
+    username: "",
+    password: "",
+    phone: "",
+  });
 
   //////////////////////////////////////// USE EFFECTS /////////////////////////////////////
 
   //////////////////////////////////////// FUNCTIONS /////////////////////////////////////
   const handleSubmit = (e) => {
     e.preventDefault();
-    const { firstName, lastName, username, password, phone, email } = employeeData
-    if (!firstName || !lastName || !username || !password || !phone  )
-      return alert("Make sure to provide all the fields")
+    const { firstName, lastName, username, password, phone } = employeeData;
+    const errors = {
+      firstName: firstName ? "" : "First Name is required",
+      lastName: lastName ? "" : "Last Name is required",
+      username: username ? "" : "User Name is required",
+      password: password ? "" : "Password is required",
+      phone: phone ? "" : "Phone is required",
+    };
+
+    setFieldErrors(errors);
+
+    if (Object.values(errors).some((value) => value)) return;
+
     dispatch(createEmployee(employeeData, setOpen));
-    setEmployeeData(initialEmployeeState)
+    setEmployeeData(initialEmployeeState);
+    setFieldErrors({
+      firstName: "",
+      lastName: "",
+      username: "",
+      password: "",
+      phone: "",
+    });
   };
 
   const handleChange = (field, value) => {
+    if (fieldErrors[field]) {
+      setFieldErrors((prev) => ({ ...prev, [field]: "" }));
+    }
     setEmployeeData((prevFilters) => ({ ...prevFilters, [field]: value, }));
   };
 
   const handleClose = () => {
     setOpen(false);
-    setEmployeeData(initialEmployeeState)
+    setEmployeeData(initialEmployeeState);
+    setFieldErrors({
+      firstName: "",
+      lastName: "",
+      username: "",
+      password: "",
+      phone: "",
+    });
   };
 
   return (
@@ -93,6 +127,8 @@ const CreateUser = ({ open, setOpen, scroll }) => {
                     fullWidth
                     value={employeeData.firstName}
                     onChange={(e) => handleChange('firstName', e.target.value)}
+                    error={Boolean(fieldErrors.firstName)}
+                    helperText={fieldErrors.firstName}
                   />
                 </td>
               </tr>
@@ -104,6 +140,8 @@ const CreateUser = ({ open, setOpen, scroll }) => {
                     fullWidth
                     value={employeeData.lastName}
                     onChange={(e) => handleChange('lastName', e.target.value)}
+                    error={Boolean(fieldErrors.lastName)}
+                    helperText={fieldErrors.lastName}
                   />
                 </td>
               </tr>
@@ -115,6 +153,8 @@ const CreateUser = ({ open, setOpen, scroll }) => {
                     fullWidth
                     value={employeeData.username}
                     onChange={(e) => handleChange('username', e.target.value)}
+                    error={Boolean(fieldErrors.username)}
+                    helperText={fieldErrors.username}
                   />
                 </td>
               </tr>
@@ -139,6 +179,8 @@ const CreateUser = ({ open, setOpen, scroll }) => {
                     onChange={(e) => handleChange("password", e.target.value)}
                     size="small"
                     fullWidth
+                    error={Boolean(fieldErrors.password)}
+                    helperText={fieldErrors.password}
                   />
                 </td>
               </tr>
@@ -151,6 +193,8 @@ const CreateUser = ({ open, setOpen, scroll }) => {
                     value={employeeData.phone}
                     onChange={(e) => handleChange("phone", e.target.value)}
                     fullWidth
+                    error={Boolean(fieldErrors.phone)}
+                    helperText={fieldErrors.phone}
                   />
                 </td>
               </tr>

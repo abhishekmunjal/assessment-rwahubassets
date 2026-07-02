@@ -99,6 +99,7 @@ const ClientNavbar = () => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
   /////////////////////////////////////////// STATES ////////////////////////////////////////////////
   const [date, setDate] = useState(new Date());
@@ -135,7 +136,7 @@ const ClientNavbar = () => {
         {/* Center section */}
         <div>
           <p className="text-sky-400 text-xl gap-1 flex items-center sm:visible invisible">
-            <PiTimerLight className="text-[25px]" /> {date.toLocaleTimeString()}
+            <PiTimerLight className="text-[25px]" /> {date.toLocaleTimeString()} | {timezone}
           </p>
         </div>
 

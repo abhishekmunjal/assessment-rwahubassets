@@ -137,6 +137,7 @@ const Employees = memo(() => {
       <User open={openView} setOpen={setOpenViewk} />
 
       <Topbar
+        mode="employees"
         openFilters={openFilters}
         setOpenFilters={setOpenFilters}
         isFiltered={isFiltered}
